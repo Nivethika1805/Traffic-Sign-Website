@@ -1,0 +1,225 @@
+:root {
+  --adas-primary: #00f2fe;
+  --adas-bad: #ff2a6d;
+  --adas-good: #05ffa1;
+  --adas-bg: #050510;
+  --card-bg: rgba(20, 20, 30, 0.7);
+  --mono-font: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--adas-bg);
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+.mono {
+  font-family: var(--mono-font);
+}
+
+/* System Bar */
+.system-bar {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+
+/* ADAS Cards */
+.hud-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.card-header {
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Monitoring View */
+.monitor-card {
+  height: 480px;
+}
+
+.viewfinder {
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  pointer-events: none;
+}
+
+.viewfinder::before,
+.viewfinder::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.viewfinder::before {
+  top: -2px;
+  left: -2px;
+  border-top: 2px solid var(--adas-primary);
+  border-left: 2px solid var(--adas-primary);
+}
+
+.viewfinder::after {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 2px solid var(--adas-primary);
+  border-right: 2px solid var(--adas-primary);
+}
+
+.overlay-text {
+  position: absolute;
+  color: var(--adas-primary);
+  text-shadow: 0 0 5px rgba(0, 242, 254, 0.5);
+}
+
+/* Detection Sign Overlay */
+.sign-overlay {
+  position: absolute;
+  top: 30%;
+  right: 20%;
+  text-align: center;
+}
+
+.sign-box {
+  width: 100px;
+  height: 100px;
+  border: 3px solid var(--adas-primary);
+  box-shadow: 0 0 10px var(--adas-primary);
+  animation: pulse-border 1.5s infinite;
+}
+
+.sign-label {
+  background: var(--adas-primary);
+  color: black;
+  font-weight: bold;
+  font-size: 10px;
+  padding: 2px 4px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Status Indicators */
+.status-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.circle-active {
+  background: radial-gradient(circle, var(--adas-good) 0%, transparent 80%);
+  box-shadow: 0 0 20px var(--adas-good);
+}
+
+.circle-danger {
+  background: radial-gradient(circle, var(--adas-bad) 0%, transparent 80%);
+  box-shadow: 0 0 20px var(--adas-bad);
+}
+
+/* Log Container */
+.log-container {
+  height: 400px;
+  overflow-y: auto;
+  font-family: var(--mono-font);
+  font-size: 11px;
+  padding: 10px;
+}
+
+.log-entry {
+  color: #666;
+  margin-bottom: 4px;
+  border-left: 2px solid transparent;
+  padding-left: 8px;
+}
+
+/* Master Alert Banner */
+.alert-banner {
+  position: fixed;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  background-color: var(--adas-bad);
+  color: white;
+  z-index: 2000;
+  animation: blink-red 0.5s infinite alternate;
+}
+
+/* Drowsy Overlay */
+.drowsy-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 0, 0, 0.9);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulsate {
+  animation: pulsate-anim 1s infinite alternate;
+}
+
+/* Animations */
+@keyframes pulse-border {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes blink-red {
+  from {
+    background-color: var(--adas-bad);
+  }
+
+  to {
+    background-color: #8b0000;
+  }
+}
+
+@keyframes pulsate-anim {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 0px red;
+  }
+
+  to {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px white;
+  }
+}
+
+/* Custom Slider Styling */
+.form-range::-webkit-slider-thumb {
+  background: var(--adas-primary);
+}
+
+.form-range::-moz-range-thumb {
+  background: var(--adas-primary);
+}
+
+.form-range::-ms-thumb {
+  background: var(--adas-primary);
+}
